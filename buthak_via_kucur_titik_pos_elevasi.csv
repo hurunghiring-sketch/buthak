@@ -1,0 +1,13 @@
+﻿name,station_m,station_km,profile_elevation_m,waypoint_reference_elevation_m,mapping_method,profile_vertex_index
+Beascamp Kucur,63.65,0.0636,773.52,773.35,nearest GPKG profile elevation to stored GPS waypoint elevation,11
+Pintu Rimba,1547.21,1.5472,922.31,922.21,nearest GPKG profile elevation to stored GPS waypoint elevation,236
+Pos 1 Buthak Kucur,2741.06,2.7411,1117.98,1117.52,nearest GPKG profile elevation to stored GPS waypoint elevation,416
+Sumber air 1,3956.7,3.9567,1376.83,1376.24,nearest GPKG profile elevation to stored GPS waypoint elevation,593
+Pos 2 Bayangan,4092.72,4.0927,1393.29,1393.81,nearest GPKG profile elevation to stored GPS waypoint elevation,613
+Pos 2 Buthak Kucur,5538.19,5.5382,1673.14,1672.9,nearest GPKG profile elevation to stored GPS waypoint elevation,839
+Sumber Mata Air  3,5556.03,5.556,1673.52,1663.24,nearest GPKG profile elevation to stored GPS waypoint elevation,842
+Pos 3 Sokro,6710.95,6.711,1889.45,1890.08,nearest GPKG profile elevation to stored GPS waypoint elevation,1024
+Pos Bayangan 4,8031.77,8.0318,2305.74,2305.88,nearest GPKG profile elevation to stored GPS waypoint elevation,1227
+pos 4,8982.96,8.983,2483.27,,"interpolated reference height between adjacent named waypoints, snapped to GPKG curve",1382
+Pos 5 Buthak Kucur,9560.48,9.5605,2667.27,2667.33,nearest GPKG profile elevation to stored GPS waypoint elevation,1473
+Puncak buthak via kucur,10698.71,10.6987,2830.97,,GPKG profile endpoint,1653

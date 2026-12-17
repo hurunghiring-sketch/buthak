@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.qgz
+*.gpkg
+*.aux.xml
+.vscode/

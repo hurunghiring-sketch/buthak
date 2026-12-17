@@ -1,0 +1,12 @@
+[general]
+name=Ruang Peta QGIS Bridge
+description=Local offline bridge between Ruang Peta and the active QGIS project
+version=1.1.0
+qgisMinimumVersion=3.28
+qgisMaximumVersion=4.99
+author=Local GIS Tools
+email=
+category=Web
+about=Provides a loopback-only GeoJSON API for two-way transfer between Ruang Peta and QGIS.
+experimental=False
+deprecated=False
