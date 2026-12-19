@@ -4,3 +4,10 @@ __pycache__/
 *.gpkg
 *.aux.xml
 .vscode/
+dist/
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+*.sqlite*
+kunci-pengelola.txt

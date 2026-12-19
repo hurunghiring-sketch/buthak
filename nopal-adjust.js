@@ -63,8 +63,8 @@
         ["Pos 2 Bayangan", "Sumber Air 1", 0.07],
         ["Sumber Air 1", "Pos 2 Buthak", 1.82],
         ["Pos 2 Buthak", "Sumber Air 3", 0.20],
-        ["Sumber Air 3", "Pos 3 Sokro", 0.89],
-        ["Pos 3 Sokro", "Pos Bayangan 4", 1.71],
+        ["Sumber Air 3", "Pos 3 Gunung Malang", 0.89],
+        ["Pos 3 Gunung Malang", "Pos Bayangan 4", 1.71],
         ["Pos Bayangan 4", "Pos 4", 0.20],
         ["Pos 4", "Pos 5 Buthak", 1.18],
         ["Pos 5 Buthak", "Puncak", 1.89]

@@ -3,6 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
+    "start": "node server/local.mjs",
+    "test": "node --test server/registration.test.mjs server/profile.test.mjs",
     "build": "node build-site.mjs"
   }
 }

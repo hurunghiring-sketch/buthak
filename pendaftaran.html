@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7efe4">
+  <meta name="referrer" content="no-referrer">
+  <title>Pendaftaran pendaki · Ruang Peta</title>
+  <link rel="icon" href="assets/gunung.svg">
+  <link rel="stylesheet" href="assets/alam.css">
+  <link rel="stylesheet" href="assets/pendakian.css">
+  <script src="assets/alam.js" defer></script>
+  <script src="assets/pendakian.js" defer></script>
+  <script src="assets/qrcode.js" defer></script>
+  <script src="assets/lanjutan.js" defer></script>
+  <script src="assets/pendaftaran.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="index.html"><img src="assets/gunung.svg" alt="" width="46" height="40">Ruang Peta</a>
+      <nav aria-label="Menu utama">
+        <a href="index.html">Beranda</a>
+        <a href="pendaftaran.html" aria-current="page">Pendaftaran</a>
+        <a href="index.html#peta">Peta Interaktif</a>
+        <a href="index.html#panduan">Panduan</a>
+      </nav>
+      <button class="icon-btn" data-theme-btn aria-label="Mode malam"></button>
+      <button class="sop btn" data-sop><i data-icon="shield"></i>SOP &amp; Darurat</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="titlebar">
+      <h1 id="pageTitle">Pendaftaran pendaki</h1>
+      <a id="switch" class="plain-link" href="#status"><i data-icon="ticket"></i>Cek status</a>
+    </div>
+    <div class="layout">
+      <aside class="route">
+        <img src="assets/panorama-buthak.png" alt="">
+        <div>
+          <p class="eyebrow"><i data-icon="pin"></i>Malang, Jawa Timur</p>
+          <h2>Gunung Buthak <em>via Kucur</em></h2>
+          <p class="facts"><span><i data-icon="mountain"></i>2.868 mdpl</span><span><i data-icon="route"></i>12,24 km</span></p>
+          <a class="plain-link" href="index.html#peta"><i data-icon="map"></i>Lihat peta jalur<i data-icon="arrow"></i></a>
+        </div>
+      </aside>
+      <section class="panel" aria-labelledby="pageTitle">
+        <div id="availability" class="notice" role="status" hidden>
+          <span id="connection"></span>
+          <button id="retry" type="button" class="plain-link">Coba lagi</button>
+          <a id="localServer" href="http://127.0.0.1:8787/pendaftaran.html" hidden>Buka server lokal</a>
+        </div>
+        <form id="signup" method="post" autocomplete="off" novalidate>
+          <ol class="progress" aria-label="Langkah pendaftaran">
+            <li aria-current="step"><span>1</span>Rencana</li>
+            <li><span>2</span>Pendaki</li>
+            <li><span>3</span>Konfirmasi</li>
+          </ol>
+          <section class="stage">
+            <h2 tabindex="-1">Rencana pendakian</h2>
+            <p>Isi satu formulir untuk seluruh rombongan.</p>
+            <div class="fields">
+              <label>Tanggal naik<input id="departure" name="departure" type="date" required></label>
+              <label>Tanggal turun<input id="return_date" name="return_date" type="date" required></label>
+              <div class="span counter">
+                <label for="count">Jumlah pendaki<small>Termasuk ketua rombongan</small></label>
+                <div class="stepper">
+                  <button type="button" id="less" aria-label="Kurangi pendaki"><i data-icon="minus"></i></button>
+                  <input id="count" type="number" value="1" min="1" max="50" required inputmode="numeric">
+                  <button type="button" id="more" aria-label="Tambah pendaki"><i data-icon="plus"></i></button>
+                </div>
+              </div>
+            </div>
+            <output id="duration" class="summary"><i data-icon="calendar"></i><span>Pilih kedua tanggal untuk melihat durasi.</span></output>
+          </section>
+          <section class="stage" hidden>
+            <h2 tabindex="-1">Data pendaki</h2>
+            <p>Gunakan nomor yang dapat dihubungi pengelola.</p>
+            <div class="fields">
+              <label class="span">Nama lengkap ketua<input id="leader" name="leader" autocomplete="name" placeholder="Nama pendaki utama" required maxlength="100"></label>
+              <label>Nomor HP ketua<input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="24" placeholder="08xx xxxx xxxx"></label>
+              <label>Kota asal<input id="city" name="city" required maxlength="100" placeholder="Contoh, Malang"></label>
+            </div>
+            <div id="members" class="fields"></div>
+            <h3>Kontak darurat</h3>
+            <p>Pilih seseorang di luar rombongan.</p>
+            <div class="fields">
+              <label>Nama kontak<input id="emergency" name="emergency" required maxlength="100" placeholder="Nama lengkap"></label>
+              <label>Nomor HP kontak<input id="emergencyPhone" name="emergencyPhone" type="tel" required maxlength="24" placeholder="08xx xxxx xxxx"></label>
+            </div>
+          </section>
+          <section class="stage" hidden>
+            <h2 tabindex="-1">Periksa pengajuan</h2>
+            <p>Tujuan pendakian Gunung Buthak via Kucur.</p>
+            <dl id="review" class="details"></dl>
+            <label class="agree">
+              <input type="checkbox" id="consent" required>
+              <span>Saya sudah memeriksa data dan mendapat izin dari anggota serta kontak darurat untuk membagikannya dengan pengelola jalur.</span>
+            </label>
+            <p class="hint">Data akan disimpan untuk meninjau pendaftaran dan menghubungi rombongan. Setelah mendaftar, periksa logistik dan sampah, lalu pilih cara pembayaran.</p>
+          </section>
+          <p id="formError" class="error" role="alert"></p>
+          <div class="form-actions">
+            <button type="button" class="plain-link" id="back" hidden><i data-icon="back"></i>Kembali</button>
+            <button type="submit" class="btn primary" id="next"><span>Lanjut</span><i data-icon="arrow"></i></button>
+          </div>
+        </form>
+        <div id="draftTools">
+          <button type="button" id="load" class="plain-link">Buka draf sebelumnya</button>
+          <input type="file" hidden id="draft" accept="application/json,.json">
+          <span id="draftMessage" role="status"></span>
+        </div>
+        <form id="lookup" method="post" autocomplete="off" hidden>
+          <h2>Cek status pendaftaran</h2>
+          <p>Gunakan kode pengajuan dan nomor HP yang didaftarkan.</p>
+          <div class="fields">
+            <label class="span">Kode pengajuan<input id="code" required maxlength="32" placeholder="BTK-XXXX-XXXX-XXXX-XXXX-XXXX"></label>
+            <label class="span">Nomor HP ketua<input id="lookupPhone" type="tel" required maxlength="24" placeholder="08xx xxxx xxxx"></label>
+          </div>
+          <p class="error" id="lookupError" role="alert"></p>
+          <div class="form-actions"><button class="btn primary" type="submit">Cek status<i data-icon="arrow"></i></button></div>
+        </form>
+        <section id="receipt" hidden>
+          <ol class="progress" id="afterProgress" aria-label="Setelah pendaftaran">
+            <li class="done"><span><i data-icon="check"></i></span>Data</li>
+            <li><span>2</span>Logistik</li>
+            <li><span>3</span>Pembayaran</li>
+          </ol>
+          <h2 id="resultTitle" tabindex="-1"></h2>
+          <p id="explanation"></p>
+          <div class="receipt-code" id="codeBox">
+            <span>Kode pengajuan · <span id="applicationStatus"></span></span>
+            <strong id="resultCode"></strong>
+            <button class="icon-btn" id="copy" title="Salin kode" aria-label="Salin kode"><i data-icon="copy"></i></button>
+          </div>
+          <p class="hint" role="status" id="copyMessage"></p>
+          <form id="logistics" hidden autocomplete="off">
+            <label class="agree">
+              <input type="checkbox" name="provisions" required>
+              <span>Bekal makanan dan air minum untuk rombongan sudah siap.</span>
+            </label>
+            <label class="agree">
+              <input type="checkbox" name="bag" required>
+              <span>Kami membawa kantong untuk mengumpulkan sampah.</span>
+            </label>
+            <h3>Potensi sampah</h3>
+            <p>Hitung kemasan yang dibawa seluruh rombongan. Isi 0 bila tidak ada.</p>
+            <div class="fields">
+              <label>Botol plastik<input type="number" name="bottles" min="0" max="9999" value="0" required inputmode="numeric"></label>
+              <label>Bungkus makanan<input type="number" name="wrappers" min="0" max="9999" value="0" required inputmode="numeric"></label>
+              <label>Kaleng<input type="number" name="cans" min="0" max="9999" value="0" required inputmode="numeric"></label>
+              <label>Kemasan lain<input type="number" name="other" min="0" max="9999" value="0" required inputmode="numeric"></label>
+            </div>
+            <output class="summary" id="wasteTotal" aria-live="polite"></output>
+            <label class="agree">
+              <input type="checkbox" name="takeBack" required>
+              <span>Kami akan membawa kembali seluruh sampah saat turun.</span>
+            </label>
+            <div class="form-actions">
+              <button class="btn primary" type="submit">Lanjut ke pembayaran<i data-icon="arrow"></i></button>
+            </div>
+          </form>
+          <form id="payment" hidden autocomplete="off">
+            <label class="agree">
+              <input type="radio" name="method" value="online" required>
+              <span><b>Online</b><small id="onlineNote">Tampilkan QR referensi. QRIS dan tarif belum tersedia.</small></span>
+            </label>
+            <label class="agree">
+              <input type="radio" name="method" value="offline" required>
+              <span><b>Offline di basecamp</b><small>Dapatkan surat pendaftaran untuk dibawa ke petugas.</small></span>
+            </label>
+            <div class="form-actions">
+              <button id="previousStep" type="button" class="plain-link"><i data-icon="back"></i>Kembali</button>
+              <button class="btn primary" type="submit">Konfirmasi pilihan<i data-icon="arrow"></i></button>
+            </div>
+          </form>
+          <div id="onlineResult" hidden>
+            <figure class="payment-qr">
+              <canvas width="296" height="296" id="qr" aria-label="QR referensi berisi kode pengajuan"></canvas>
+              <figcaption>QR referensi pengajuan · Bukan QRIS</figcaption>
+            </figure>
+            <div class="form-actions">
+              <a class="btn outline" id="saveQr" download="qr-pengajuan.png"><i data-icon="download"></i>Unduh QR</a>
+            </div>
+          </div>
+          <article id="letter" hidden>
+            <p class="eyebrow">Ruang Peta · Gunung Buthak via Kucur</p>
+            <h3>Surat Pendaftaran Pendakian</h3>
+            <p id="letterCode"></p>
+            <dl id="letterData" class="details"></dl>
+            <p class="hint" id="letterNote"></p>
+            <p class="hint">Kami menyatakan data di atas sesuai dengan rencana pendakian dan akan membawa seluruh sampah kembali ke basecamp.</p>
+            <div class="signatures">
+              <div>Ketua rombongan<strong id="leaderSign"></strong></div>
+              <div>Petugas Basecamp Kucur<strong>___________________</strong></div>
+            </div>
+          </article>
+          <dl class="details" id="receiptDetails" hidden></dl>
+          <p class="error" id="resultError" role="alert"></p>
+          <div class="form-actions" id="endActions">
+            <button id="changeMethod" class="plain-link" hidden>Ubah pilihan</button>
+            <button id="print" class="btn primary" hidden><i data-icon="download"></i>Cetak / PDF</button>
+          </div>
+          <div class="form-actions" id="exitActions">
+            <button id="cancel" class="plain-link">Batalkan pengajuan</button>
+            <button id="finish" class="plain-link">Selesai</button>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <a class="plain-link" href="index.html"><i data-icon="back"></i>Beranda</a>
+    <a class="plain-link" href="pengelola.html">Akses pengelola</a>
+  </footer>
+</body>
+</html>
