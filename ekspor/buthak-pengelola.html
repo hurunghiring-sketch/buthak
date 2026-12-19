@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7efe4">
+  <meta name="referrer" content="no-referrer">
+  <title>Pengelola jalur · Ruang Peta</title>
+  <link rel="icon" href="assets/gunung.svg">
+  <link rel="stylesheet" href="assets/alam.css">
+  <link rel="stylesheet" href="assets/pendakian.css">
+  <script src="assets/alam.js" defer></script>
+  <script src="assets/pendakian.js" defer></script>
+  <script src="assets/pengelola.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="buthak-senja.html"><img src="assets/gunung.svg" alt="" width="46" height="40">Ruang Peta</a>
+      <nav aria-label="Menu utama">
+        <a href="buthak-senja.html">Beranda</a>
+        <a href="buthak-pendaftaran.html" >Pendaftaran</a>
+        <a href="buthak-senja.html#peta">Peta Interaktif</a>
+        <a href="buthak-senja.html#panduan">Panduan</a>
+      </nav>
+      <button class="icon-btn" data-theme-btn aria-label="Mode malam"></button>
+      <button class="sop btn" data-sop><i data-icon="shield"></i>SOP &amp; Darurat</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <form class="panel" id="login" method="post" autocomplete="off">
+      <p class="eyebrow">Buthak via Kucur</p>
+      <h1>Akses pengelola</h1>
+      <p class="hint">Masukkan kunci pengelola untuk memeriksa pengajuan pendakian.</p>
+      <label>Kunci pengelola<input type="password" id="key" autocomplete="off" required></label>
+      <p id="loginError" class="error" role="alert"></p>
+      <div class="form-actions"><button class="btn primary">Masuk<i data-icon="arrow"></i></button></div>
+    </form>
+    <section id="dashboard" hidden>
+      <div class="titlebar">
+        <h1>Pengajuan pendakian</h1>
+        <button id="exit" class="plain-link">Keluar</button>
+      </div>
+      <div class="panel">
+        <form id="filters" class="filters">
+          <label>Tanggal naik<input type="date" id="departure"></label>
+          <label>Status
+            <select id="status">
+              <option value="">Semua status</option>
+              <option value="pending">Menunggu verifikasi</option>
+              <option value="approved">Disetujui</option>
+              <option value="rejected">Ditolak</option>
+              <option value="cancelled">Dibatalkan</option>
+            </select>
+          </label>
+          <button class="btn primary" type="submit">Tampilkan</button>
+        </form>
+        <p id="totals" role="status"></p>
+        <p class="error" id="dashboardError" role="alert"></p>
+        <div id="records"></div>
+        <div class="pages">
+          <button class="icon-btn" aria-label="Halaman sebelumnya" id="prev"><i data-icon="back"></i></button>
+          <span id="current"></span>
+          <button class="icon-btn" aria-label="Halaman berikutnya" id="next"><i data-icon="arrow"></i></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="plain-link" href="buthak-senja.html#peta"><i data-icon="back"></i>Kembali ke peta</a></footer>
+</body>
+</html>

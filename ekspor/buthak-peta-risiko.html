@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7efe4">
+  <title>Buthak via Kucur · Peta Risiko</title>
+  <link rel="icon" href="assets/gunung.svg">
+  <link rel="stylesheet" href="assets/alam.css">
+  <link rel="stylesheet" href="assets/peta.css">
+  <script>
+    if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("embed");
+  </script>
+  <script src="assets/alam.js" defer></script>
+  <script src="assets/acuan.js" defer></script>
+  <script src="assets/peta.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="buthak-senja.html" class="brand"><img src="assets/gunung.svg" width="44" height="40" alt="">Ruang Peta</a>
+    <h1>Buthak via Kucur</h1>
+    <a class="plain-link" href="buthak-senja.html#profil">Profil jalur</a>
+    <a class="plain-link" href="buthak-pendaftaran.html">Daftar pendakian</a>
+    <button class="icon-btn" data-theme-btn aria-label="Mode malam"></button>
+    <button class="btn sop" data-sop><i data-icon="shield"></i>SOP &amp; Darurat</button>
+  </header>
+  <main id="app" class="app">
+    <aside id="drawer" aria-label="Menu peta">
+      <div class="tabs">
+        <button aria-controls="riskTab" aria-pressed="true">Segmen</button>
+        <button aria-controls="pointTab" aria-pressed="false">Titik</button>
+        <button aria-controls="layerTab" aria-pressed="false">Lapisan</button>
+        <button id="closeDrawer" aria-label="Tutup menu"><i data-icon="close"></i></button>
+      </div>
+      <section id="riskTab">
+        <label class="control">Filter risiko
+          <select id="riskFilter">
+            <option value="all">Semua risiko</option>
+            <option>Rendah</option><option>Sedang</option><option>Tinggi</option><option>Ekstrem</option>
+          </select>
+        </label>
+        <p class="note">Buthak via Kucur · 12,24 km</p>
+        <div id="segments"></div>
+        <p class="note">Skor HIRARC masih berupa data awal. Konfirmasi kondisi aktual dengan pengelola.</p>
+      </section>
+      <section id="pointTab" hidden>
+        <p class="note">Jarak dihitung dari Basecamp Kucur. Pilih titik untuk melihat rincian jalur.</p>
+        <div id="points"></div>
+      </section>
+      <section id="layerTab" hidden>
+        <label class="control">Warna jalur
+          <select id="styleSelect">
+            <option value="risk">Tingkat risiko</option>
+            <option value="slope">Kemiringan · Van Zuidam</option>
+            <option value="width">Lebar jalur &amp; jurang</option>
+            <option value="ndvi">Indeks vegetasi (NDVI)</option>
+          </select>
+        </label>
+        <div class="legend" id="legend"></div>
+        <label class="control">Peta dasar
+          <select id="basemapSelect">
+            <option value="landcover">Relief 3D &amp; tutupan lahan</option>
+            <option value="satellite">Citra Sentinel-2 lokal</option>
+          </select>
+        </label>
+        <details id="vegetation">
+          <summary>Tutupan lahan pada relief</summary>
+          <div class="legend">
+            <span><i class="dot" style="--dot:#6a4f7d"></i>Rimba · ≥ 0,70</span>
+            <span><i class="dot" style="--dot:#9a78a8"></i>Hutan pegunungan · 0,55–0,70</span>
+            <span><i class="dot" style="--dot:#d9ad7d"></i>Semak / sabana · 0,35–0,55</span>
+            <span><i class="dot" style="--dot:#c98a57"></i>Vegetasi jarang · 0,15–0,35</span>
+            <span><i class="dot" style="--dot:#a95a4a"></i>Batuan / terbuka · &lt; 0,15</span>
+          </div>
+        </details>
+        <label for="basemapAlpha">Opasitas <output id="basemapAlphaVal">100%</output></label>
+        <input type="range" min="20" max="100" value="100" id="basemapAlpha">
+        <div id="overlays">
+          <label><input type="checkbox" value="posts" checked>Titik pos</label>
+        </div>
+      </section>
+    </aside>
+    <div class="viewport">
+      <canvas id="map" tabindex="0" aria-label="Peta jalur Gunung Buthak. Gunakan tombol panah untuk menggeser, tambah atau kurang untuk zoom, dan Home untuk mengatur ulang."></canvas>
+      <div class="bar">
+        <button class="tool" id="menuBtn" aria-expanded="false" aria-controls="drawer"><i data-icon="layers"></i>Menu</button>
+        <select id="jump" aria-label="Lompat ke titik"><option value="">Cari titik jalur</option></select>
+        <button class="tool" id="gpsBtn" title="Posisi saya" aria-label="Posisi saya"><i data-icon="gps"></i><span>Posisi saya</span></button>
+      </div>
+      <div class="zoom">
+        <button id="zoomIn" title="Perbesar" aria-label="Perbesar"><i data-icon="plus"></i></button>
+        <button id="zoomOut" title="Perkecil" aria-label="Perkecil"><i data-icon="minus"></i></button>
+        <button id="reset" title="Seluruh jalur" aria-label="Seluruh jalur"><i data-icon="reset"></i></button>
+      </div>
+      <div class="key" id="mapKey"></div>
+      <div class="map-footer">
+        <span id="scale"></span>
+        <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+        <span id="coordReadout">Sentuh peta untuk koordinat</span>
+      </div>
+      <div id="mapStatus" role="status" hidden></div>
+    </div>
+    <section id="popup" aria-label="Detail jalur" hidden>
+      <button class="icon-btn" id="closePopup" aria-label="Tutup detail"><i data-icon="close"></i></button>
+      <div id="content"></div>
+    </section>
+    <div id="loading" role="status">Memuat peta risiko lokal…</div>
+  </main>
+</body>
+</html>

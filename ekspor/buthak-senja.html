@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7efe4">
+  <title>Gunung Buthak via Kucur · Ruang Peta</title>
+  <meta name="description" content="Daftar pendakian Buthak via Kucur, cek status rombongan, dan pelajari jalur di peta interaktif.">
+  <link rel="icon" href="assets/gunung.svg">
+  <link rel="stylesheet" href="assets/alam.css">
+  <link rel="stylesheet" href="assets/beranda.css">
+  <script src="assets/alam.js" defer></script>
+  <script src="assets/acuan.js" defer></script>
+  <script src="assets/kurva.js" defer></script>
+  <script src="assets/beranda.js" defer></script>
+</head>
+<body>
+  <header id="navbar">
+    <div class="wrap navbar">
+      <a class="brand" href="#beranda"><img src="assets/gunung.svg" alt="" width="48" height="42">Ruang Peta</a>
+      <nav aria-label="Navigasi utama" id="nav">
+        <a href="#beranda" aria-current="location">Beranda</a>
+        <a href="buthak-pendaftaran.html">Pendaftaran</a>
+        <a href="#peta">Peta Interaktif</a>
+        <a href="#profil">Profil Jalur</a>
+        <a href="#panduan">Panduan</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-theme-btn aria-label="Mode malam"></button>
+        <button class="sop btn" data-sop><i data-icon="shield"></i><span>SOP &amp; Darurat</span></button>
+        <button id="menuBtn" class="icon-btn" aria-label="Menu navigasi" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+    <div id="progress"></div>
+  </header>
+
+  <main>
+    <section id="beranda" class="hero">
+      <div class="scene">
+        <img src="assets/panorama-buthak.png" alt="" fetchpriority="high">
+        <div class="night-sky" aria-hidden="true">
+          <svg class="night-cloud" viewBox="0 0 480 210" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="cloud-shadow" x2="0.22" y2="1">
+                <stop stop-color="#544963"/>
+                <stop offset=".58" stop-color="#302941"/>
+                <stop offset=".89" stop-color="#42384f"/>
+                <stop offset="1" stop-color="#877184"/>
+              </linearGradient>
+              <filter id="cloud-edge" x="-15%" y="-30%" width="130%" height="160%" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency=".024 .042" numOctaves="4" seed="22" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="33" xChannelSelector="R" yChannelSelector="G"/>
+                <feGaussianBlur stdDeviation="1.6"/>
+              </filter>
+            </defs>
+            <g filter="url(#cloud-edge)">
+              <path fill="#473b59" opacity=".38" d="M0 112Q40 100 73 106Q85 82 112 91Q134 62 155 80Q169 45 206 55Q237 10 279 49Q311 35 332 74Q368 54 395 84L480 94V125L0 132Z"/>
+              <path fill="url(#cloud-shadow)" d="M0 145Q60 127 95 131Q105 103 134 110Q154 74 179 85C183 54 227 48 240 75Q266 54 289 90Q307 83 324 102Q352 97 372 117L480 128Q398 144 314 145Q274 161 243 162Q198 179 141 166Q109 169 88 154Z"/>
+              <path fill="#241e36" opacity=".53" d="M43 132Q98 114 144 132Q157 101 197 116Q223 83 254 114Q273 107 299 122L388 130Q314 138 269 149Q185 142 164 157Z"/>
+              <path fill="#453950" opacity=".66" d="M12 171Q59 163 88 168Q101 152 122 159Q154 133 188 153L297 151Q227 160 180 171Q105 174 76 180Z"/>
+            </g>
+          </svg>
+          <span class="moon-sky"></span>
+          <span class="moon-haze"></span>
+          <span class="moon"></span>
+          <span class="headlamp-beam"></span>
+          <span class="headlamp-glow"></span>
+          <span class="headlamp"></span>
+        </div>
+        <div class="trail" role="group" aria-label="Pintasan ke titik pada peta dari ilustrasi jalur">
+          <svg viewBox="0 0 1881 836" preserveAspectRatio="none" aria-hidden="true">
+            <path id="path" d="M965 607 C991 576 1046 598 1065 567 S1072 553 1113 543 S1153 503 1196 503 Q1278 505 1284 472 C1285 449 1348 452 1376 416 C1396 391 1488 388 1474 357 C1468 338 1407 345 1417 314 S1461 283 1454 262 Q1445 241 1463 211"/>
+            <use href="#path"></use>
+          </svg>
+          <a class="pin first" href="#peta" data-point="Basecamp" style="--x:51.3%;--y:72.6%"><span>Basecamp Kucur</span></a>
+          <a class="pin" href="#peta" data-point="Pos 1" style="--x:59.17%;--y:64.95%"><span>Pos 1</span></a>
+          <a class="pin" href="#peta" data-point="Pos 3" style="--x:68.26%;--y:56.46%"><span>Pos 3 Gunung Malang</span></a>
+          <a class="pin" href="#peta" data-point="Pos 5" style="--x:78.36%;--y:42.7%"><span>Pos 5</span></a>
+          <a class="pin peak" href="#peta" data-point="Puncak" style="--x:77.78%;--y:25.24%"><span><i data-icon="flag"></i>Puncak Buthak</span></a>
+        </div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="eyebrow"><i data-icon="pin"></i> Malang, Jawa Timur</p>
+          <h1>Gunung Buthak<br><em>via Kucur</em></h1>
+          <p class="intro-text">Rencanakan pendakianmu bersama teman, daftarkan rombongan, dan kenali jalur dari basecamp hingga puncak.</p>
+          <div class="actions">
+            <a href="buthak-pendaftaran.html" class="btn primary"><i data-icon="calendar"></i>Daftar Pendakian<i data-icon="arrow"></i></a>
+            <a href="#peta" class="btn secondary"><i data-icon="map"></i>Jelajahi Peta</a>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <dl class="stats" aria-label="Ringkasan jalur">
+            <div><dt><i data-icon="mountain"></i>Elevasi puncak</dt><dd><b data-value="2868">2.868</b> mdpl</dd></div>
+            <div><dt><i data-icon="route"></i>Jarak acuan</dt><dd><b data-value="12.24">12,24</b> km</dd></div>
+            <div><dt><i data-icon="pin"></i>Titik jalur</dt><dd><b data-value="12">12</b> titik</dd></div>
+            <div><dt><i data-icon="layers"></i>Segmen risiko</dt><dd><b data-value="6">6</b> segmen</dd></div>
+          </dl>
+          <a href="#peta" class="scroll-link">Gulir ke peta <i data-icon="down"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="peta">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">WebGIS · Via Kucur</p><h2>Peta interaktif</h2></div>
+        <div class="map-actions">
+          <a href="buthak-pendaftaran.html#status" class="plain-link">Cek status</a>
+          <a href="buthak-pendaftaran.html" class="btn primary"><i data-icon="calendar"></i>Daftar<span>&nbsp;Pendakian</span></a>
+          <button class="btn outline" id="expand" title="Perbesar peta"><i data-icon="expand"></i>Perbesar peta</button>
+        </div>
+      </div>
+      <div id="mapFrame">
+        <iframe id="gis" src="buthak-peta-risiko.html?embed=1" title="Peta risiko Buthak via Kucur" allow="geolocation 'self'"></iframe>
+      </div>
+      <p class="note"><i data-icon="info"></i>Penilaian risiko HIRARC masih berupa data awal. Konfirmasi kondisi terkini dengan pengelola jalur sebelum berangkat.</p>
+    </section>
+
+    <section id="profil" class="tint">
+      <div class="wrap block">
+        <div class="section-head reveal">
+          <div><p class="eyebrow">Basecamp Kucur &mdash; Puncak Buthak</p><h2>Profil jalur</h2></div>
+          <div class="switch" aria-label="Tampilan profil" role="group">
+            <button aria-pressed="true" aria-controls="elevation">Elevasi</button>
+            <button aria-pressed="false" aria-controls="distances">Jarak antarpos</button>
+          </div>
+        </div>
+        <div class="profile-box">
+          <div id="elevation">
+            <div class="readings">
+              <output id="sample"></output>
+              <a class="plain-link" href="profil-acuan-buthak.pdf" download><i data-icon="download"></i>Unduh PDF</a>
+            </div>
+            <div class="plot">
+              <svg id="profile" role="img" aria-label="Profil elevasi sepanjang 12,24 km dari Basecamp Kucur ke Puncak Buthak, 2.868 mdpl"></svg>
+              <input type="range" id="crosshair" aria-label="Telusuri jarak dan ketinggian pada grafik" min="0" value="0">
+            </div>
+            <div class="stops" id="stops" aria-label="Titik profil"></div>
+            <a href="#peta" id="locate" class="plain-link"><i data-icon="pin"></i><span></span><i data-icon="arrow"></i></a>
+          </div>
+          <div id="distances" hidden>
+            <table>
+              <thead><tr><th>Rute acuan</th><th>Jarak</th><th>Total</th><th>Elevasi</th></tr></thead>
+              <tbody id="legs"></tbody>
+            </table>
+            <div class="readings">
+              <a class="plain-link" id="stopsCsv" download="titik-acuan-buthak.csv"><i data-icon="download"></i>Unduh CSV</a>
+              <a class="plain-link" href="profil-acuan-buthak.pdf" download><i data-icon="download"></i>Unduh PDF</a>
+            </div>
+          </div>
+        </div>
+        <p class="note"><i data-icon="info"></i>Jalur OSM 3D sepanjang 12,24 km menggunakan 12 titik Waypoint Buthak via Kucur. Elevasi di antara titik diperkirakan dari grafik acuan.</p>
+      </div>
+    </section>
+
+    <section class="wrap block guide" id="panduan">
+      <figure class="reveal">
+        <img src="buthak-bg-659201940.webp" alt="Jalan setapak di antara pepohonan di punggungan Buthak" loading="lazy">
+        <figcaption>
+          <div class="slide-controls">
+            <span id="step"></span>
+            <button id="prev" aria-label="Segmen sebelumnya"><i data-icon="back"></i></button>
+            <button id="next" aria-label="Segmen selanjutnya"><i data-icon="arrow"></i></button>
+          </div>
+          <div id="guideSlide" aria-live="polite"></div>
+          <a href="#peta" id="showSegment" class="plain-link">Lihat segmen di peta<i data-icon="arrow"></i></a>
+        </figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="eyebrow">Sebelum berangkat</p><h2>Panduan pendakian</h2>
+        <div class="faq">
+          <details name="guide" open><summary>Bagaimana cara mendaftar?</summary>
+            <p>Isi satu formulir untuk satu rombongan. Pilih tanggal naik dan turun, masukkan data ketua, anggota, dan kontak darurat, lalu periksa kembali sebelum mengirim.</p>
+            <p>Simpan kode pengajuan, cek bekal dan jumlah kemasan rombongan, lalu pilih pembayaran online atau offline di basecamp. Gunakan Cek status untuk melanjutkan atau melihat keputusan pengelola.</p>
+            <p><a class="plain-link" href="buthak-pendaftaran.html">Daftar pendakian <i data-icon="arrow"></i></a> &nbsp; <a class="plain-link" href="buthak-pendaftaran.html#status">Cek status</a></p>
+          </details>
+          <details name="guide"><summary>Bagaimana cara membaca peta?</summary>
+            <p>Pilih titik pos atau garis jalur untuk membaca detailnya. Gunakan tab Lapisan untuk mengganti warna jalur, menyalakan kontur, atau melihat sungai dan jalur alternatif. Untuk menggeser peta ke segala arah di ponsel, perbesar peta hingga memenuhi layar.</p>
+            <p>Garis putus-putus di ilustrasi pembuka adalah pintasan ke beberapa titik. Peta interaktif menggunakan koordinat dari data jalur proyek.</p>
+          </details>
+          <details name="guide"><summary>Apa arti warna risiko?</summary>
+            <p>Pada mode Risiko, warna menunjukkan skor HIRARC dari data proyek. Ungu berarti rendah (1–4), kuning sedang (5–9), jingga tinggi (10–15), dan merah ekstrem (16–25). Nilai ini belum diverifikasi lewat survei keselamatan.</p>
+          </details>
+          <details name="guide"><summary>Bagian mana yang perlu diperhatikan?</summary>
+            <p>Catatan jalur menandai banyak percabangan di Pos 1–2, punggungan sempit di Pos 2–3, dan lereng licin di atas Pos 3. Pos 5 merupakan area terbuka rawan badai. Dilarang mendirikan tenda di Pos 5.</p>
+          </details>
+          <details name="guide"><summary>Bagaimana menggunakan peta tanpa internet?</summary>
+            <p>Buka situs saat terhubung dan tunggu keterangan Peta siap luring. Simpan <a class="plain-link" href="buthak-peta-risiko.html">tautan peta</a> agar mudah dibuka kembali. Pendaftaran, pemeriksaan logistik, dan pemilihan pembayaran membutuhkan koneksi ke server.</p>
+            <p>Fitur Posisi saya memerlukan izin lokasi dan dukungan peramban. Periksa kesiapan peta di perangkat sebelum berangkat.</p>
+          </details>
+        </div>
+        <button class="btn primary" data-sop><i data-icon="shield"></i>SOP &amp; Darurat</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#beranda"><img src="assets/gunung.svg" alt="" width="44" height="38">Ruang Peta</a>
+      <a class="plain-link" href="buthak-pendaftaran.html#status">Cek status</a>
+      <a class="plain-link" href="buthak-pengelola.html">Pengelola</a>
+      <span id="offline" role="status"></span>
+      <a href="#beranda" class="plain-link">Kembali ke atas<i data-icon="up"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

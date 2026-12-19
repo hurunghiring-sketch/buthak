@@ -1,0 +1,113 @@
+html, body { height:100%; overflow:hidden; font-size:14px }
+body { display:flex; flex-direction:column }
+header { display:flex; align-items:center; gap:18px; padding:10px 3%; background:var(--paper) }
+h1 { margin-right:auto; border-left:1px solid var(--line); padding-left:20px; font-weight:500; font-size:1.1rem }
+header .sop { min-height:42px }
+.embed header, #menuBtn, #closeDrawer { display:none }
+.app { flex:1; display:flex; position:relative; min-height:0; background:#2b2136; --side:clamp(266px,26vw,342px) }
+.app{overflow:hidden;isolation:isolate}
+.app::before{
+  content:"";position:absolute;inset:-36px;pointer-events:none;
+  background:center / cover no-repeat url("../buthak-bg-659201940.webp");
+  filter:blur(12px);
+  opacity:.44;
+}
+#drawer, #popup { width:var(--side); position:relative; z-index:2; background:var(--surface); overflow:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent }
+#drawer { display:flex; flex-direction:column; overflow:hidden }
+.tabs { display:flex; gap:2px; padding:10px 12px; border-bottom:1px solid var(--line) }
+.tabs button { flex:1; font-weight:600; border-radius:10px; min-height:40px; font-size:.98rem }
+.tabs [aria-pressed=true] { color:#fff; background:var(--brand) }
+.tabs button:hover:not([aria-pressed=true]), .row:hover { background:var(--soft) }
+#drawer section { padding:17px; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent }
+.note { font-size:.9rem; margin:12px 0; color:var(--muted) }
+#pointTab .note { margin-top:0 }
+select { border:1px solid var(--line); padding:8px; font-size:1rem; border-radius:9px; background:var(--paper); font-weight:500 }
+.control { font-weight:600; display:block; margin-bottom:14px }
+.control select { display:block; width:100%; margin-top:6px; padding:10px }
+.row { display:flex; width:100%; text-align:left; gap:10px; align-items:center; min-height:58px; padding:11px 5px; border-bottom:1px solid var(--line); transition:background .2s }
+.row b { font-size:1rem; font-weight:600; display:block; line-height:1.35 }
+.row small { color:var(--muted); font-size:.88rem }
+.row .icon { width:15px; margin-left:auto }
+.dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--dot); flex:none; box-shadow:inset 0 0 0 1px #0001 }
+.row .dot { align-self:flex-start; margin-top:5px }
+.number { width:24px; color:var(--muted); font-size:.9rem; font-variant-numeric:tabular-nums }
+.legend { display:grid; gap:6px; margin:10px 0 18px; font-size:.92rem }
+.legend span, .key span { display:inline-flex; gap:8px; align-items:center }
+#vegetation { font-size:.92rem; color:var(--muted); margin:0 0 16px }
+#vegetation summary { cursor:pointer; font-weight:600 }
+#basemapAlpha { width:100%; margin:10px 0 }
+#basemapAlphaVal { float:right }
+#overlays label { display:flex; align-items:center; gap:10px; min-height:38px; cursor:pointer }
+#overlays input { width:17px; height:17px; margin:0 }
+.viewport { flex:1; min-width:0; position:relative; overflow:hidden }
+canvas { position:absolute; width:100%; height:100%; touch-action:none; cursor:grab; outline-offset:-4px }
+.embed:not(.expanded) canvas { touch-action:pan-y }
+canvas:active { cursor:grabbing }
+.bar,.zoom,.map-footer,.key { position:absolute; display:flex; align-items:center }
+.bar { top:18px; left:18px; gap:8px; max-width:calc(100% - 36px) }
+.tool, #jump, .zoom, .key { border-radius:12px; box-shadow:0 2px 16px #2b1c3336; background:var(--surface); border:none }
+.tool,#jump,.zoom button { font-weight:600; height:42px; padding:0 14px; display:flex; gap:7px; align-items:center; justify-content:center }
+#jump { min-width:0; width:200px; padding:0 10px }
+.zoom { top:18px; right:18px; flex-direction:column; overflow:hidden }
+.zoom button { width:42px; height:42px; padding:0 }
+.zoom button+button { border-top:1px solid var(--line) }
+.tool:hover,.zoom button:hover,#jump:hover { background:var(--soft) }
+.zoom :disabled { opacity:.45; cursor:default }
+.map-footer { bottom:0; width:100%; justify-content:space-between; padding:8px 16px; font:12px Consolas,monospace; color:white; background:#241829bf; pointer-events:none }
+#credit { font:11px "Segoe UI",sans-serif; pointer-events:auto }
+#credit:hover { text-decoration:underline }
+@media(max-width:560px) {
+  #credit { position:absolute; bottom:100%; right:0; padding:2px 9px; background:#241829bf; border-radius:6px 0 0; font-size:10px }
+}
+#scale { text-align:center; border:1px solid currentColor; border-top:0; padding-bottom:2px; white-space:nowrap }
+.key { bottom:50px; left:18px; max-width:calc(100% - 36px); flex-wrap:wrap; gap:6px 16px; padding:10px 14px; font-size:.86rem; font-weight:600; pointer-events:none }
+#mapStatus,#loading { position:absolute; z-index:5; border-radius:14px; background:#2c1b35f2; color:white; padding:12px 18px; top:20%; left:50%; transform:translateX(-50%); width:max-content; text-align:center; max-width:90% }
+#mapStatus button { color:inherit; text-decoration:underline; padding:9px 7px 3px; font-weight:600 }
+#gpsBtn[aria-busy=true] { background:var(--soft) }
+#loading { top:50% }
+#popup { position:absolute; inset:0 auto 0 0; padding:22px; z-index:4; animation:appear .3s }
+#closePopup { position:absolute; top:7px; right:8px }
+#content .eyebrow { font-size:.78rem; margin-bottom:14px; margin-right:25px }
+#content h2 { font-size:1.85rem; letter-spacing:-.035em; margin-bottom:14px }
+#content h3 { font-size:1.04rem; margin:18px 0 6px }
+#content .risk { display:inline-flex; align-items:center; gap:8px; font-weight:600; border-radius:10px; padding:6px 10px; background:var(--soft) }
+#content dl { margin-top:12px }
+#content dl div { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); font-size:.94rem; gap:6px }
+#content dt { color:var(--muted); flex:none }
+#content dd { text-align:right; font-weight:600 }
+#content .btn { width:100%; margin-top:18px; min-height:42px }
+#content .note { display:block }
+@media(max-width:790px) {
+  header { gap:8px }
+  header h1,header .plain-link { display:none }
+  header .brand { margin-right:auto; font-size:1.3rem; gap:4px }
+  header .sop { padding:9px 12px }
+  #drawer { position:absolute; inset:0 auto 0 0; width:min(324px,98%); box-shadow:4px 0 20px #2a1b3436 }
+  #drawer:not(.open) { display:none }
+  #menuBtn,#closeDrawer { display:flex }
+  #closeDrawer { flex:0 0 36px; align-items:center; justify-content:center }
+  #popup { inset:auto 0 0; max-height:47%; width:auto; border-radius:18px 18px 0 0; box-shadow:0 -5px 25px #2b1c3336; padding:18px }
+  #closePopup { position:sticky; float:right; margin:-10px -8px 0 0; background:var(--surface) }
+  #content h2 { font-size:1.6rem }
+  #content .eyebrow { margin-bottom:6px }
+  .bar { top:12px; left:12px; max-width:calc(100% - 24px) }
+  .zoom { top:74px; right:12px }
+  .zoom button { width:37px; height:37px }
+  #gpsBtn span { display:none }
+  .tool { padding-inline:10px; font-size:.94rem }
+  #jump { padding:0 6px; font-size:.93rem }
+  .key { bottom:56px; left:12px; max-width:calc(100% - 24px); font-size:.8rem; gap:5px 10px; padding:9px }
+  .key span { gap:5px }
+  .key .dot { width:8px; height:8px }
+  .map-footer { font-size:10px; padding:8px 10px }
+}
+@media(max-width:370px) {
+  header .sop .icon, header .brand img { display:none }
+  #jump { flex:1; width:152px }
+  .bar { gap:5px }
+}
+@media(max-height:420px) {
+  .key { display:none }
+  .zoom { top:auto; bottom:42px; flex-direction:row }
+  .zoom button+button { border-top:0; border-left:1px solid var(--line) }
+}
